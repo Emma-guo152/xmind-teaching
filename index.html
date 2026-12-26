@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<!-- saved from url=(0097)https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html -->
+<html lang="zh-TW"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XMind 網站架構教學 | 樹哥學習天地</title>
+<meta name="description" content="用 XMind 學網站架構思維:網站是一棵樹。從安裝、介面、結構、快捷鍵、備註標記到匯出,依 XMind 官方使用指南整理,兩週畫出你自己網站的架構圖與內容大綱 — 樹哥學習天地">
+<meta name="keywords" content="樹哥, 樹哥學習平台, 樹哥教學平台, 樹哥學習天地, XMind, XMind 教學, 網站架構, 心智圖, 網頁設計, 網站地圖, sitemap">
+<meta name="author" content="樹哥">
+<meta property="og:site_name" content="樹哥學習天地">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XMind 網站架構教學">
+<meta property="og:description" content="網站是一棵樹:用 XMind 畫出網站地圖與每頁內容大綱,做網站前先學會組織資訊(依 XMind 官方使用指南整理)">
+<meta property="og:image" content="tree_bro.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./XMind 網站架構教學 _ 樹哥學習天地_files/css2" rel="stylesheet">
+<style>
+:root{--navy:#131c33;--navy2:#1d2b4f;--gold:#d9a441;--ink:#243044;--mut:#66738c;--bg:#f5f6fa;--line:#e4e8f0;--green:#0f766e;--green2:#e6f4f0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;background:var(--bg);color:var(--ink);line-height:1.85}
+img{max-width:100%}
+a{color:var(--green)}
+.hero{background:linear-gradient(135deg,#0f2e26,#155e50 55%,#1f8a72);color:#fff;text-align:center;padding:52px 20px 46px}
+.hero img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 6px rgba(217,164,65,.3);margin-bottom:12px}
+.hero .k{display:block;font-size:.78rem;letter-spacing:5px;color:var(--gold);font-weight:800;margin-bottom:8px}
+.hero h1{font-size:clamp(1.5rem,3.6vw + .6rem,2.4rem);font-weight:900;letter-spacing:2px;margin-bottom:10px}
+.hero p{color:#cfe8e0;max-width:640px;margin:0 auto;font-size:clamp(.92rem,1vw + .65rem,1.05rem)}
+.hero .ver{display:inline-block;margin-top:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 14px;font-size:.8rem;color:#fff}
+main{max-width:900px;margin:0 auto;padding:36px 18px 70px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:22px;font-weight:800;font-size:.9rem;color:var(--navy2)}
+.flow b{color:var(--gold)}
+.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:36px}
+.toc h2{font-size:.95rem;color:var(--mut);font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.toc ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:2px 18px;padding-left:22px;font-size:.92rem}
+.toc a{text-decoration:none;color:var(--navy2);font-weight:500}
+.toc a:hover{color:var(--green);text-decoration:underline}
+section{margin-bottom:44px;scroll-margin-top:16px}
+.step{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.step .no{flex:none;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;box-shadow:0 4px 12px rgba(15,118,110,.3)}
+.step h2{font-size:clamp(1.15rem,1.5vw + .85rem,1.45rem);font-weight:900;color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(16,26,49,.05)}
+.card + .card,.card + .tablewrap,.tablewrap + .card,.card + .two,.two + .card,.tree + .card{margin-top:12px}
+.card h3{font-size:1.02rem;font-weight:900;color:#1d2941;margin-bottom:6px}
+.card h4{font-size:.95rem;font-weight:800;color:var(--green);margin:10px 0 4px}
+.card p,.card li{font-size:.93rem;color:#3c4a6a}
+.card ul,.card ol{padding-left:22px;margin-top:6px}
+.card li{margin-bottom:5px}
+.card.gold{border-left-color:var(--gold)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mini h3{font-size:.98rem;font-weight:900;color:var(--navy);margin-bottom:6px}
+.mini p,.mini li{font-size:.9rem;color:#3c4a6a}
+.mini ul{padding-left:20px;margin-top:4px}
+.mini .tag{display:inline-block;background:var(--green2);color:var(--green);font-size:.75rem;font-weight:800;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.good,.bad{border-radius:14px;padding:18px}
+.good{background:#effaf6;border:1.5px solid #86d3bd}
+.bad{background:#fef2f2;border:1.5px solid #f3b4b4}
+.good h3{color:#0f766e}.bad h3{color:#b91c1c}
+.good h3,.bad h3{font-weight:900;margin-bottom:8px}
+.good li,.bad li{font-size:.9rem;margin-bottom:5px}
+.good ul,.bad ul{padding-left:20px}
+.tree{background:#0f2419;color:#d7f2e6;border-radius:14px;padding:20px 22px;font-family:Consolas,'Courier New',monospace;font-size:.88rem;line-height:1.9;overflow-x:auto;white-space:pre}
+.tree b{color:#ffd57e}
+.tree i{color:#8fd3b6;font-style:normal}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:520px}
+th{background:var(--green);color:#fff;font-weight:800;padding:10px 14px;text-align:left;white-space:nowrap}
+td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f8fbfa}
+td.g{background:#eef7f4!important;font-weight:800;color:var(--green)}
+kbd{background:#1d2b4f;color:#fff;border-radius:6px;padding:2px 8px;font-size:.82rem;font-family:Consolas,monospace;white-space:nowrap}
+.ui{display:grid;grid-template-columns:150px 1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:12px}
+.ui>div{padding:10px 14px;border-top:1px solid var(--line);font-size:.92rem}
+.ui>div:nth-child(-n+2){border-top:0}
+.ui .l{background:#f8fbfa;font-weight:800;color:var(--navy2)}
+.tip{background:#fffdf4;border:1.5px dashed var(--gold);border-radius:14px;padding:16px 18px;margin-top:12px}
+.tip b{color:#a16207}
+.tip p,.tip li{font-size:.92rem}
+.tip ul{padding-left:20px;margin-top:4px}
+.note{background:#eef4ff;border-left:5px solid #3b5bdb;border-radius:14px;padding:16px 18px;margin-top:12px;font-size:.92rem}
+.note b{color:#1e40af}
+.check{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;font-size:.93rem;border-bottom:1px dashed var(--line);cursor:pointer}
+.check label:last-child{border-bottom:0}
+.check input{margin-top:5px;width:16px;height:16px;accent-color:var(--green)}
+.check .grp{font-size:.8rem;font-weight:800;color:var(--mut);letter-spacing:2px;padding:12px 4px 4px}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-top:10px}
+details summary{cursor:pointer;font-weight:800;color:var(--navy2);padding:14px 0;font-size:.95rem;list-style:none;display:flex;gap:8px;align-items:center}
+details summary::before{content:"▸";color:var(--green);font-size:1rem;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 0 14px;font-size:.92rem;color:#3c4a6a;border-top:1px dashed var(--line);padding-top:10px}
+details .body ul{padding-left:20px;margin-top:4px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px;margin-top:12px}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem;text-decoration:none;color:var(--navy2);font-weight:500}
+.links a:hover{border-color:var(--green);color:var(--green)}
+.links a small{display:block;color:var(--mut);font-weight:400;font-size:.78rem}
+figure.shot{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 1px 3px rgba(16,26,49,.05)}
+figure.shot .imgwrap{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f8fafc}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:.86rem;color:var(--mut);padding:8px 4px 2px;line-height:1.6}
+figure.shot figcaption b{color:var(--green)}
+.shots2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:12px}
+.shots2 figure.shot{margin:0}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-weight:900;font-size:.85rem;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.35);transform:translate(-50%,-50%);pointer-events:none}
+.pin.g{background:var(--green);color:#fff}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:6px 14px;margin-top:10px}
+.legend div{font-size:.9rem;color:#3c4a6a;display:flex;gap:8px;align-items:flex-start}
+.legend .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1a1a;font-weight:900;font-size:.78rem;display:inline-flex;align-items:center;justify-content:center;margin-top:3px}
+.pro{display:inline-block;background:#1d2b4f;color:#fff;font-size:.68rem;font-weight:800;border-radius:4px;padding:0 5px;vertical-align:middle;letter-spacing:1px}
+.fix{background:#fff7ed;border-left:5px solid #f97316;border-radius:14px;padding:14px 18px;margin-top:12px;font-size:.92rem}
+.fix b{color:#c2410c}
+footer{text-align:center;color:#94a3b8;font-size:.85rem;padding:26px 16px 40px}
+footer img{width:26px;height:26px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px}
+@media (max-width:480px){main{padding:26px 13px 54px}.card{padding:16px 14px}.ui{grid-template-columns:1fr}.ui .l{border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="./XMind 網站架構教學 _ 樹哥學習天地_files/tree_bro.jpg" alt="樹哥">
+  <span class="k">SITE ARCHITECTURE</span>
+  <h1>XMind 網站架構教學</h1>
+  <p>做網站的第一步不是打開電腦寫程式,是先想清楚:<br>「我的網站有幾頁?每頁要放什麼?」——網站是一棵樹,我們先把樹畫出來。</p>
+  <span class="ver">v3 · 官方使用指南 + 16 張真實操作截圖</span>
+</header>
+
+<main>
+
+<div class="flow">
+  ① 懂觀念 <b>→</b> ② 安裝與認識 XMind <b>→</b> ③ 介面與結構 <b>→</b> ④ 快捷鍵與主題操作 <b>→</b> ⑤ 備註、標記、外框 <b>→</b> ⑥ 畫自己的網站 <b>→</b> ⑦ 儲存與匯出 <b>→</b> ⑧ 繳交
+</div>
+
+<nav class="toc">
+  <h2>本頁目錄</h2>
+  <ol>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s1">觀念:網站是一棵樹</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s2">認識與安裝 XMind</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s3">介面導覽:五個區域</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s4">結構與骨架:選對圖形</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s5">快捷鍵:從五個到二十個</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s6">主題操作進階</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s7">讓架構圖更好讀:備註、標籤、標記、外框、聯繫</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s8">大綱模式與 Markdown 轉心智圖</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s9">畫自己的網站(作業①)</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s10">儲存、匯出與繳交</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s11">常見問題排解</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s12">交作業前檢核表</a></li>
+    <li><a href="https://cc5.ocu.edu.tw/wu/web/XMind%E7%B6%B2%E7%AB%99%E6%9E%B6%E6%A7%8B%E6%95%99%E5%AD%B8-v3.html#s13">官方使用指南延伸閱讀</a></li>
+  </ol>
+</nav>
+
+<!-- ===================== 1 ===================== -->
+<section id="s1">
+  <div class="step"><span class="no">1</span><h2>觀念:網站是一棵樹</h2></div>
+  <div class="card">
+    <p>任何網站拆開來看都是三層:<b>首頁(樹幹)→ 分頁(樹枝)→ 區塊(樹葉)</b>。這張圖在業界叫做<b>網站地圖(Sitemap)</b>或<b>資訊架構(Information Architecture)</b>,是設計師與工程師開工前一定會先畫的東西。以一間虛構的「小樹咖啡」為例:</p>
+  </div>
+  <div class="tree" style="margin-top:12px">
+<b>小樹咖啡官網</b>(首頁 = 中心主題)
+ ├─ 關於我們            <i>← 分頁 = 主要主題</i>
+ │   ├─ 品牌故事        <i>← 區塊 = 子主題</i>
+ │   └─ 團隊介紹
+ ├─ 菜單
+ │   ├─ 咖啡
+ │   ├─ 甜點
+ │   └─ 季節限定
+ ├─ 最新消息
+ │   └─ 活動與公告
+ └─ 聯絡我們
+     ├─ 地圖與營業時間
+     └─ 聯絡表單
+</div>
+  <div class="card">
+    <h3>XMind 的名詞 ↔ 網站的名詞</h3>
+    <p>XMind 官方把心智圖上的每一個節點都叫「主題」,分成幾種。把它們對應到網站,你就會發現兩邊一模一樣:</p>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <tbody><tr><th>XMind 名詞</th><th>意思</th><th>對應到網站</th></tr>
+    <tr><td class="g">中心主題</td><td>整張圖的核心,只有一個</td><td>網站名稱 / 首頁</td></tr>
+    <tr><td class="g">主要主題</td><td>從中心主題長出來的第一層分支</td><td>導覽列上的分頁(關於、菜單、聯絡…)</td></tr>
+    <tr><td class="g">子主題</td><td>主要主題再往下長的分支</td><td>每一頁裡面的區塊(品牌故事、團隊…)</td></tr>
+    <tr><td class="g">浮動主題</td><td>不掛在樹上的獨立便條</td><td>備忘:待決定的點子、參考網站</td></tr>
+    <tr><td class="g">概要主題</td><td>把好幾個主題括起來做總結</td><td>「這三個區塊共用同一個 CTA 按鈕」之類的說明</td></tr>
+  </tbody></table>
+  </div>
+  <div class="tip"><b>為什麼要先畫?</b>因為之後 AI 官網生成器會問你:「你的網站要哪些區塊?」畫過架構圖的人 30 秒就能回答;沒畫過的人會坐在電腦前發呆。<b>架構圖就是你給 AI 的施工藍圖。</b></div>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section id="s2">
+  <div class="step"><span class="no">2</span><h2>認識與安裝 XMind</h2></div>
+  <div class="card">
+    <h3>XMind 是什麼?</h3>
+    <p>XMind 是一套跨平台的心智圖與腦力激盪工具,官方指南的定位是「整理思緒、激發靈感」。它同時有 Windows、macOS、Linux 桌面版,iOS / iPadOS / Android 手機版,還有網頁版;介面支援繁體中文。這門課只用到它最基本的「長樹」功能,免費版就夠。</p>
+    <h4>免費版 vs. 付費版(Pro / Premium)</h4>
+    <ul>
+      <li><b>免費版</b>:可以畫圖、存 .xmind 檔、匯出 PNG / PDF,<b>匯出的圖片會有「Presented with Xmind」浮水印</b>,雲端可存的圖數有上限,AI 點數也很少。這門課的作業<b>完全不受影響</b>。</li>
+      <li><b>Pro / Premium</b>:去浮水印、無限演說模式投影片、更多 AI 點數、多人協作、甘特圖等。<b>不需要買。</b>方案內容會變動,以 <a href="https://xmind.com/zh-hant/pricing" target="_blank" rel="noopener">官方定價頁</a> 為準。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>安裝步驟(三分鐘)</h3>
+    <ol>
+      <li>到官網 <a href="https://xmind.com/zh-hant/download" target="_blank" rel="noopener"><b>xmind.com</b></a> 下載(舊網址 xmind.app 也會導過去)。Windows 選 .exe,Mac 選 .dmg;手機直接到 App Store / Google Play 搜「Xmind」。系統需求:Windows 10 以上、macOS 10.13 以上。</li>
+      <li>安裝後開啟。第一次會請你登入或註冊帳號——<b>可以先「跳過」</b>,登入只是為了雲端同步,本機檔案不登入也能用。</li>
+      <li>看到「新建」畫面就代表安裝成功。</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>建立第一張圖:三種入口</h3>
+    <p>官方指南列出三種建立方式,課堂上請用第一種:</p>
+    <ul>
+      <li><b>新建空白地圖</b>(<kbd>Ctrl</kbd>+<kbd>N</kbd> / Mac <kbd>⌘</kbd>+<kbd>N</kbd>):會先請你挑一個<b>骨架</b>(整張圖的長相)和<b>色彩主題</b>。建議挑「邏輯圖(向右)」或「組織圖(向下)」的骨架,最像網站架構。</li>
+      <li><b>從範本新建</b>:官方內建近百個情境範本(讀書筆記、專案計畫…),看看可以,但網站架構不用範本。</li>
+      <li><b>從圖庫新建</b>:瀏覽其他使用者上傳的作品找靈感。</li>
+    </ul>
+  </div>
+  <div class="shots2">
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/01_home.webp" alt="XMind 首頁:左側有登入帳號、一鍵生成、最近使用、開啟電腦檔案、更多範本、設定;右側是新建心智圖與最近檔案" loading="lazy"></div><figcaption><b>XMind 首頁。</b>左欄:登入帳號(可跳過)、<b>一鍵生成</b>(AI,要點數)、最近使用、開啟電腦檔案、更多範本、設定。右邊的「<b>新建心智圖 +</b>」就是課堂上要按的那顆。</figcaption></figure>
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/01b_templates.webp" alt="選用範本畫面:基本型有心智圖、邏輯圖、括弧圖、組織圖" loading="lazy"></div><figcaption><b>選用範本。</b>「基本型」四種:心智圖、<b>邏輯圖</b>、括弧圖、<b>組織圖</b>。畫網站架構請選邏輯圖或組織圖;下面的「知識管理」「會議與計劃」等情境範本這門課用不到。</figcaption></figure>
+  </div>
+  <div class="note"><b>Mac 小技巧:</b>官方有「快速輸入(Quick Entry)」功能,在頂端選單列直接打字,按「建立導圖」就會變成心智圖。Windows 沒有這個功能,但可以用第 8 節的 Markdown 貼上法達到一樣效果。</div>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section id="s3">
+  <div class="step"><span class="no">3</span><h2>介面導覽:五個區域</h2></div>
+  <div class="card">
+    <p>打開一張圖,螢幕可以分成幾個區域。先認得它們,後面的教學才知道「按哪裡」。下面這張是 Windows 版 XMind 的真實畫面(已經畫好「小樹咖啡」、點選了「關於我們」):</p>
+  </div>
+  <figure class="shot">
+    <div class="imgwrap">
+      <img src="./XMind 網站架構教學 _ 樹哥學習天地_files/02_interface.webp" alt="XMind 編輯畫面:左上選單,上方工具列,中間畫布,右側格式面板,底部工作表與縮放" loading="eager">
+      <span class="pin" style="left:3%;top:3.8%">1</span>
+      <span class="pin" style="left:43%;top:3.8%">2</span>
+      <span class="pin" style="left:18%;top:78%">3</span>
+      <span class="pin" style="left:87%;top:32%">4</span>
+      <span class="pin" style="left:57%;top:96%">5</span>
+      <span class="pin g" style="left:44%;top:39%">6</span>
+      <span class="pin g" style="left:68.5%;top:3.8%">7</span>
+    </div>
+    <figcaption>
+      <div class="legend">
+        <div><span class="n">1</span><span><b>主選單</b>(≡):復原、新建、儲存、另存、<b>匯出</b>、列印、設定(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>),以及 檔案/編輯/插入/工具/檢視/說明 子選單。找不到按鈕就來這裡翻。</span></div>
+        <div><span class="n">2</span><span><b>工具列</b>:復原、<b>總結</b>(概要)、<b>外框</b>、附註、<b>標籤</b>、任務、<b>插入 +</b>(備註、連結、貼圖、圖片…)。滑鼠停在按鈕上會顯示名稱與快捷鍵。</span></div>
+        <div><span class="n">3</span><span><b>畫布</b>:你的樹長在這裡。空白處點兩下 = 浮動主題;<kbd>Ctrl</kbd>+滾輪 = 縮放;滾輪 / <kbd>Shift</kbd>+滾輪 = 上下 / 左右移動畫面。</span></div>
+        <div><span class="n">4</span><span><b>格式面板</b>三個頁籤:<b>樣式</b>(選到主題時:形狀、底色、邊框、文字、架構、分支、編碼)、<b>提案簡報</b>(演說模式設定)、<b>圖面</b>(整張圖:骨架、風格配色、背景、整體字型、分支線寬)。<kbd>Ctrl</kbd>+<kbd>]</kbd> 可開關。</span></div>
+        <div><span class="n">5</span><span><b>底部狀態列</b>:左下是工作表頁籤與「+」(一個 .xmind 可有多張圖);右下是主題計數、<b>縮放 %</b>、以及 <b>大綱 / ZEN / 演說模式</b> 三個切換鈕。</span></div>
+        <div><span class="n" style="background:var(--green);color:#fff">6</span><span><b>浮動工具列</b>:點選主題後浮出的一排小按鈕(延伸想法 AI、復原、連結、圖片、備註、任務、樣式筆);主題右邊的藍色「<b>+</b>」= 新增子主題,等於按 <kbd>Tab</kbd>。</span></div>
+        <div><span class="n" style="background:var(--green);color:#fff">7</span><span><b>圖標 / 貼圖按鈕</b>(笑臉):打開右側的<b>圖標</b>(標記:優先等級、任務進度、旗幟、星星…)、<b>貼圖</b>、<b>插圖</b>面板。旁邊那顆是格式面板開關。</span></div>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="tip"><b>不想背快捷鍵?</b>靠 ⑥ 的藍色「+」和 ② 的工具列就能完成所有作業;快捷鍵只是讓你快三倍。</div>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section id="s4">
+  <div class="step"><span class="no">4</span><h2>結構與骨架:選對圖形</h2></div>
+  <div class="card">
+    <h3>XMind 的九種結構,畫網站用哪一種?</h3>
+    <p>官方指南說 XMind 內建「九種心智圖結構」,而且<b>同一張圖裡不同分支可以用不同結構</b>。以下是主要幾種與它們適合的用途:</p>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <tbody><tr><th>結構</th><th>長相</th><th>適合</th><th>畫網站?</th></tr>
+    <tr><td class="g">邏輯圖(向右 / 向左)</td><td>中心在左,分支往右一層層展開</td><td>階層、流程、大綱</td><td><b>★ 首選</b>,最像網站地圖</td></tr>
+    <tr><td class="g">組織圖(向下 / 向上)</td><td>像公司組織表,由上往下</td><td>階層、從屬關係</td><td><b>★ 也很適合</b>,和瀏覽器導覽列同方向</td></tr>
+    <tr><td class="g">心智圖(放射)</td><td>中心在中間,分支向四周長</td><td>腦力激盪、發散思考</td><td>可以,但頁數多時左右分散不好讀</td></tr>
+    <tr><td class="g">樹狀圖</td><td>分支垂直排列</td><td>分類、目錄</td><td>可以</td></tr>
+    <tr><td class="g">時間軸</td><td>沿一條線由左至右</td><td>歷史、專案排程</td><td>不適合畫架構;適合畫「網站製作進度」</td></tr>
+    <tr><td class="g">魚骨圖</td><td>一根主骨加斜向分支</td><td>原因分析</td><td>不適合</td></tr>
+    <tr><td class="g">矩陣 / 表格</td><td>行列格子</td><td>比較、對照</td><td>不適合畫架構;可用來比較三種網站類型</td></tr>
+    <tr><td class="g">括號圖</td><td>用大括號把子項括起來</td><td>拆解組成</td><td>可以,單頁區塊拆解好看</td></tr>
+  </tbody></table>
+  </div>
+  <div class="card">
+    <h3>「骨架」和「結構」差在哪?</h3>
+    <p>初學者最常混淆。官方的定義是:</p>
+    <ul>
+      <li><b>骨架(Skeleton)</b>=整張圖的<b>版面 + 視覺風格</b>(主題形狀、線條樣式都包含在內),影響全圖。官方內建 54 種。</li>
+      <li><b>結構(Structure)</b>=單純的<b>主題排列方式</b>,可以只改某一個分支。</li>
+    </ul>
+    <h4>怎麼換?</h4>
+    <ul>
+      <li>換整張圖的骨架:點畫布空白處 → 右側格式面板「<b>圖面</b>」頁籤 → 最上面那個大下拉選單(寫著目前骨架名稱,例如「心智圖」)→ 挑一個。下面的<b>風格配色</b>可以換配色,<b>圖面背景顏色</b>換底色。</li>
+      <li>只換某個分支的結構:點那個主題 → 格式面板「<b>樣式</b>」頁籤 → <b>架構</b> → 挑一個。例如:整張圖用邏輯圖,但「菜單」這個分支改成括弧圖,把三種品項括起來。</li>
+      <li>換了覺得亂?<kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原。</li>
+    </ul>
+  </div>
+  <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/04_skeleton_picker.webp" alt="圖面頁籤最上方的骨架下拉選單,展開後分成心智圖、邏輯圖等類別,每類有多種視覺風格" loading="lazy"></div><figcaption><b>換整張圖的骨架:</b>點空白處 → 圖面頁籤 → 最上面的下拉選單。每一類(心智圖、邏輯圖…)底下有好幾種長相,選了會連主題形狀、線條一起換。畫網站請往下捲到「邏輯圖」那一區挑。</figcaption></figure>
+  <div class="shots2">
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/14_branch_structure.webp" alt="選取菜單主題後,樣式頁籤的架構下拉選單:邏輯圖、括弧圖、組織圖、樹狀圖、時間軸、魚骨圖、樹格圖、表格圖" loading="lazy"></div><figcaption><b>只換一個分支:</b>點「菜單」→ 樣式頁籤 → <b>架構</b>。這個版本列出八種:邏輯圖、括弧圖、組織圖、樹狀圖、時間軸、魚骨圖、樹格圖、表格圖。</figcaption></figure>
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/15_bracket_branch.webp" alt="菜單分支改成括弧圖後,咖啡、甜點、季節限定被一個大括號括起來,其他分支不變" loading="lazy"></div><figcaption><b>結果:</b>只有「菜單」變成括弧圖,其他分支還是邏輯圖。同一張圖可以混用,這就是「結構」和「骨架」的差別。</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section id="s5">
+  <div class="step"><span class="no">5</span><h2>快捷鍵:從五個到二十個</h2></div>
+  <div class="card">
+    <p>先記住前五個(粗體那幾行),打完「小樹咖啡」你就會用 XMind 了。其餘的等你畫第二張圖再慢慢用上。以下按鍵已對照 Windows 版 XMind「設定 → 快捷鍵」頁面逐一核對(截圖在表格下方);Windows 的 <kbd>Ctrl</kbd> 在 Mac 上大多對應 <kbd>⌘</kbd>。</p>
+  </div>
+  <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/03_tree_logic.webp" alt="只用 Tab 和 Enter 打出來的小樹咖啡官網邏輯圖:四個分頁、九個區塊" loading="lazy"></div><figcaption><b>目標長這樣。</b>這棵樹從中心主題開始,全程只按了 <kbd>Tab</kbd>(往右長)、<kbd>Enter</kbd>(往下長)、<kbd>←</kbd>(回到上一層)三個鍵加打字。</figcaption></figure>
+  <div class="tablewrap">
+  <table>
+    <tbody><tr><th>要做什麼</th><th>Windows</th><th>Mac</th><th>對應網站</th></tr>
+    <tr><td class="g">加下一層(子主題,往右長)</td><td><kbd>Tab</kbd></td><td><kbd>Tab</kbd></td><td>首頁 → 加出分頁;分頁 → 加出區塊</td></tr>
+    <tr><td class="g">加同一層(往下長)</td><td><kbd>Enter</kbd></td><td><kbd>↩</kbd></td><td>再加一個分頁 / 區塊</td></tr>
+    <tr><td class="g">改文字</td><td>選到主題直接打字 或 <kbd>空白鍵</kbd></td><td>同左</td><td>幫頁面取名字(直接打字會整個取代;點兩下是接著打)</td></tr>
+    <tr><td class="g">刪掉(含底下所有子主題)</td><td><kbd>Delete</kbd></td><td><kbd>⌫</kbd></td><td>砍掉不要的頁面</td></tr>
+    <tr><td class="g">搬位置</td><td>滑鼠拖曳</td><td>滑鼠拖曳</td><td>調整頁面順序與歸屬</td></tr>
+    <tr><td>回到上一層 / 下一層 / 同層</td><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>同左</td><td>邏輯圖(向右)裡:← 回父主題,→ 進第一個子主題</td></tr>
+    <tr><td>加上一層(父主題)</td><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td><kbd>⌘</kbd>+<kbd>↩</kbd></td><td>「咖啡、甜點」上面補一層「菜單」</td></tr>
+    <tr><td>在前面插入同層主題</td><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td><kbd>⇧</kbd>+<kbd>↩</kbd></td><td>在「關於我們」上面補一頁「首頁主視覺」</td></tr>
+    <tr><td>只刪這一個、保留子主題</td><td><kbd>Ctrl</kbd>+<kbd>Backspace</kbd></td><td><kbd>⌘</kbd>+<kbd>⌫</kbd></td><td>拿掉多餘的中間層</td></tr>
+    <tr><td>同層上下換順序 / 移到最前最後</td><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd>;<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td><kbd>⌥</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td>調整導覽列順序</td></tr>
+    <tr><td>回到中心主題</td><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td><kbd>⌘</kbd>+<kbd>R</kbd></td><td>圖太大迷路時</td></tr>
+    <tr><td>收合 / 展開這個主題的子主題</td><td><kbd>Ctrl</kbd>+<kbd>/</kbd></td><td><kbd>⌘</kbd>+<kbd>/</kbd></td><td>暫時只看分頁,不看區塊</td></tr>
+    <tr><td>收合 / 展開次級分支;只顯示這個分支</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>/</kbd>;<kbd>Ctrl</kbd>+<kbd>;</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>/</kbd></td><td>報告時先給整體、再展開細節</td></tr>
+    <tr><td>加備註</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>N</kbd></td><td>寫這頁的內容重點(第 7 節)</td></tr>
+    <tr><td>加標籤</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>L</kbd></td><td>標「第一版必做」「需要圖片」</td></tr>
+    <tr><td>加外框</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>B</kbd></td><td>把幾個區塊框成一組(注意:<kbd>Ctrl</kbd>+<kbd>B</kbd> 是粗體)</td></tr>
+    <tr><td>加關連線(聯繫)</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>R</kbd></td><td>畫「按鈕會跳到哪一頁」</td></tr>
+    <tr><td>加網址連結</td><td><kbd>Ctrl</kbd>+<kbd>K</kbd></td><td><kbd>⌘</kbd>+<kbd>K</kbd></td><td>附上參考網站</td></tr>
+    <tr><td>插入電腦圖片</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>I</kbd></td><td>把 logo 草稿貼在主題旁</td></tr>
+    <tr><td>複製樣式 / 貼上樣式</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd></td><td><kbd>⌥</kbd>+<kbd>⌘</kbd>+<kbd>C</kbd> / <kbd>V</kbd></td><td>調好一個主題的顏色,套到其他主題</td></tr>
+    <tr><td>快速樣式:非常重要 / 重要 / 刪除 / 預設</td><td><kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>0</kbd></td><td><kbd>⇧</kbd>+<kbd>⌥</kbd>+<kbd>1</kbd>…</td><td>第一版必做的頁面標「非常重要」</td></tr>
+    <tr><td>切換 心智圖 ⇄ 大綱</td><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td><kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>M</kbd></td><td>用打字方式整理(第 8 節)</td></tr>
+    <tr><td>縮放 / 實際大小</td><td><kbd>Ctrl</kbd>+滾輪、<kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>−</kbd>;<kbd>Ctrl</kbd>+<kbd>0</kbd></td><td><kbd>⌘</kbd>+滾輪、<kbd>⌘</kbd>+<kbd>+</kbd> / <kbd>−</kbd></td><td>看全圖 / 看細節</td></tr>
+    <tr><td>開關格式面板</td><td><kbd>Ctrl</kbd>+<kbd>]</kbd></td><td><kbd>⌘</kbd>+<kbd>]</kbd></td><td>畫布太窄時先收起來</td></tr>
+    <tr><td>復原 / 重做</td><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td><kbd>⌘</kbd>+<kbd>Z</kbd> / <kbd>⇧</kbd>+<kbd>⌘</kbd>+<kbd>Z</kbd></td><td>換結構換壞了、拖錯了</td></tr>
+    <tr><td>新建 / 儲存 / 設定</td><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></td><td><kbd>⌘</kbd>+<kbd>N</kbd> / <kbd>⌘</kbd>+<kbd>S</kbd></td><td><b>XMind 沒有自動儲存,常按 Ctrl+S!</b></td></tr>
+  </tbody></table>
+  </div>
+  <div class="fix"><b>和官方指南不一樣的地方:</b>官方網頁寫「外框 = Ctrl+B」「換行 = Shift+Enter」,但我們在 Windows 版實際測試,<b>Ctrl+B 是粗體、外框是 Ctrl+Shift+B;Shift+Enter 是「在前面插入主題」</b>。以你電腦裡「設定 → 快捷鍵」顯示的為準——那一頁才是這個版本的真相。</div>
+  <div class="tip"><b>課堂小練習(10 分鐘):</b>照著第 1 節的「小樹咖啡」把整棵樹打出來——<b>只准用 <kbd>Tab</kbd>、<kbd>Enter</kbd> 和 <kbd>←</kbd></b>,打完你就會用 XMind 了。打完後再試:用 <kbd>Alt</kbd>+<kbd>↑</kbd> 把「聯絡我們」移到最上面,再用 <kbd>Ctrl</kbd>+<kbd>/</kbd> 把「菜單」收起來。</div>
+  <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/13_shortcuts_settings.webp" alt="XMind 設定視窗的快捷鍵頁籤,列出常用、插入主題及元件等分類的按鍵" loading="lazy"></div><figcaption><b>設定 → 快捷鍵(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>)。</b>所有預設按鍵都在這裡,分成 常用 / 插入主題及元件 / 編輯文字及樣式 / 編碼 / 選取及移動 / 調整圖面及檢視。上方可以搜尋,右上「全部重設」可以還原;點任一格可改成自己習慣的組合(每種按鍵類型在一個組合裡只能用一次)。</figcaption></figure>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section id="s6">
+  <div class="step"><span class="no">6</span><h2>主題操作進階</h2></div>
+  <div class="three" style="margin-top:0">
+    <div class="mini"><span class="tag">拖曳</span><h3>改層級、改歸屬</h3><p>把「季節限定」從「菜單」拖到「最新消息」底下,它就換父母了。拖到空白處放開,會變成<b>浮動主題</b>;再拖回樹上就重新接上。</p></div>
+    <div class="mini"><span class="tag">多選</span><h3>一次處理好幾個</h3><p><kbd>Ctrl</kbd>+點擊可以多選主題;在空白處拖出一個框也能框選。多選之後可以一起刪、一起套樣式、一起加外框。</p></div>
+    <div class="mini"><span class="tag">寬度</span><h3>文字太長怎麼辦</h3><p>兩種做法:拖主題邊緣調寬,或在格式面板「樣式」頁籤設「長度」(px;按「適應」就恢復自動)。真正的解法是——主題只寫名稱,細節放備註。</p></div>
+    <div class="mini"><span class="tag">收合</span><h3>圖太大先摺起來</h3><p>滑鼠停在主題上會出現收合按鈕;收起來後旁邊會顯示子主題數量,點數字就展開。報告時先全收、再一層層打開,很有節奏感。</p></div>
+    <div class="mini"><span class="tag">工作表</span><h3>一個檔案多張圖</h3><p>左下角「+」新增工作表。建議:工作表 1 放「網站架構」,工作表 2 放「每頁內容大綱」,工作表 3 放「參考網站」。也可以對某個主題按右鍵 →「從主題新建工作表」,把那個分支獨立成一張圖。</p></div>
+    <div class="mini"><span class="tag">主題計數</span><h3>算一下你有幾頁</h3><p>檢視選單裡有「主題計數」,會告訴你這張圖有幾個主題。分頁超過 5 個、區塊超過 25 個,就該回頭砍了。</p></div>
+  </div>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section id="s7">
+  <div class="step"><span class="no">7</span><h2>讓架構圖更好讀:備註、標籤、標記、外框、聯繫</h2></div>
+  <div class="card">
+    <p>只有主題名稱的架構圖是「骨頭」;真正能交給 AI 生成器、交給 NotebookLM 的,是有血有肉的圖。官方指南「豐富主題內容」這一章的工具,每一個都對應到網站規劃的某個需求:</p>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <tbody><tr><th>工具</th><th>怎麼加</th><th>畫網站時用來…</th></tr>
+    <tr><td class="g">備註 Notes</td><td>選主題 → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>,或 插入 → 備註</td><td><b>寫這一頁 / 這個區塊要放的內容</b>。備註支援粗體、斜體、底線與清單,可以寫很長也不會弄亂圖面。例:「品牌故事:為什麼開這間店,150 字,配一張老闆照片」。</td></tr>
+    <tr><td class="g">標籤 Labels</td><td>選主題 → 工具列「標籤」或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd>;多個標籤用逗號隔開</td><td>標記<b>頁面類型</b>或<b>負責人</b>:「主視覺」「表單」「需要圖片」「小明負責」。右鍵標籤 →「反白相關主題」,同標籤的會亮起來,其他變半透明。</td></tr>
+    <tr><td class="g">標記 Markers(圖標)</td><td>選主題 → 右上笑臉按鈕 → <b>圖標</b>頁籤,點圖示。同一群組再選一個會取代,不同群組會疊加</td><td><b>優先順序 1–3</b>:哪幾頁第一版一定要有(1),哪些以後再做(3)。<b>進度圓餅</b>:內容寫好幾成了。<b>旗幟 / 星星</b>:老師要求的重點頁。可開「圖例」說明每個標記的意思。</td></tr>
+    <tr><td class="g">外框 Boundary</td><td>選一個或多個主題(<kbd>Shift</kbd>+點擊多選)→ 工具列「外框」或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>;點外框後按空白鍵可以打標題</td><td>把同一頁裡「要一起出現」的區塊框起來,例如把「主視覺、痛點、特色」框成「首屏區」。同分支的主題共用一個外框;中心主題不能加外框。</td></tr>
+    <tr><td class="g">概要 Summary(總結)</td><td>選多個主題 → 工具列「總結」</td><td>對一群區塊做總結:「以上三區共用『立即預約』按鈕」。概要底下還能再加子主題。</td></tr>
+    <tr><td class="g">聯繫 Relationship</td><td>選主題 → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> → 點另一個主題;按空白鍵可在線上打字</td><td>畫<b>跨頁面的跳轉</b>:首頁的「立即預約」→ 聯絡表單;菜單的「季節限定」→ 最新消息。線條的箭頭、顏色都可以在格式面板改。</td></tr>
+    <tr><td class="g">連結 Link</td><td>選主題 → <kbd>Ctrl</kbd>+<kbd>K</kbd> 貼網址;也可以連到另一個主題、本機檔案或資料夾</td><td>把<b>參考網站</b>貼在對應的頁面下:「這頁想做得像 ○○○ 的關於頁」。連到本機資料夾可以直接開你的素材夾。</td></tr>
+    <tr><td class="g">圖片 / 貼圖</td><td>插入 + → 電腦圖片(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>);或笑臉按鈕 → 貼圖 / 插圖</td><td>把 logo 草稿、想用的示意圖直接貼在主題旁,AI 生成時就知道你要什麼風格。</td></tr>
+    <tr><td class="g">待辦事項 To-do <span class="pro">PRO</span></td><td>插入 + → 待辦事項(主題前出現核取方塊)</td><td>把「素材還沒寫好」的區塊變成待辦清單。<b>免費版不能用</b>,改用「任務進度」標記(圓餅圖示)一樣能表達完成度。</td></tr>
+    <tr><td class="g">編碼(編號) <span class="pro">PRO</span></td><td>樣式頁籤最下面「編碼」</td><td>讓分頁自動出現 1、2、3。免費版直接把數字打在名稱前面就好。</td></tr>
+  </tbody></table>
+  </div>
+  <div class="shots2">
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/05_note.webp" alt="在品牌故事主題上按 Ctrl+Shift+N 開啟的備註編輯框,有粗體、斜體、底線、清單、連結按鈕" loading="lazy"></div><figcaption><b>備註:</b>選「品牌故事」→ <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>,彈出的小視窗可以寫很長,還有粗體 / 清單 / 連結。寫完主題右上會出現一個小備註圖示,滑鼠移上去就顯示。</figcaption></figure>
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/06_insert_menu.webp" alt="工具列的插入選單:備註、待辦事項(PRO)、連結、附件(PRO)、錄音(PRO)、貼圖、插圖、電腦圖片、方程式(PRO)" loading="lazy"></div><figcaption><b>插入 + 選單。</b>免費能用的:備註、連結、貼圖、插圖、電腦圖片;標了 <span class="pro">PRO</span> 的(待辦事項、附件、錄音、方程式)這門課都用不到。</figcaption></figure>
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/07_markers.webp" alt="右側圖標面板:標記顏色、優先等級1到7、任務進度圓餅、旗幟、星星、人像、符號" loading="lazy"></div><figcaption><b>圖標(標記)面板:</b>右上笑臉按鈕 → 圖標。給每個分頁點一個「優先等級」數字,就是你的施工順序;「任務」那排圓餅用來標內容寫好幾成。「顯示圖例」會在圖上加一張說明表。</figcaption></figure>
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/08_boundary_relationship.webp" alt="小樹咖啡完成圖:分頁有優先等級標記、關於我們有標籤、菜單三個子項有虛線外框、聯絡表單到最新消息有一條寫著送出後跳轉的關連線" loading="lazy"></div><figcaption><b>全部加上去長這樣:</b>分頁有 ①③ 優先等級、「關於我們」下面有「第一版必做」標籤、菜單三項被<b>外框</b>框起來、聯絡表單→最新消息有一條寫著「送出後跳轉」的<b>關連線</b>。這就是「有血有肉」的架構圖。</figcaption></figure>
+  </div>
+  <div class="card">
+    <h3>樣式:三種「不用美術天分」的作法</h3>
+    <ul>
+      <li><b>快速樣式</b>(<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>1</kbd> / <kbd>2</kbd> / <kbd>3</kbd> / <kbd>0</kbd>,或格式面板):四個選項——<b>非常重要 / 重要 / 刪除線 / 預設</b>。第一版一定要做的頁面標「非常重要」,決定不做的標「刪除線」但先別刪,期末報告可以講「為什麼砍掉」。</li>
+      <li><b>風格配色</b>(點空白處 → 圖面 → 風格配色):一鍵換整張圖配色,想試幾種都行。</li>
+      <li><b>複製 / 貼上樣式</b>(<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd> / <kbd>V</kbd>):某個主題調好顏色後複製樣式,再到別的主題貼上樣式,不用一個一個調。</li>
+    </ul>
+  </div>
+  <div class="tip"><b>課堂小練習(10 分鐘):</b>回到「小樹咖啡」,做四件事——① 給「品牌故事」加一段備註;② 給四個分頁各加優先等級圖標;③ 把「咖啡、甜點、季節限定」加外框;④ 從「聯絡表單」拉一條關連線到「最新消息」,線上寫「送出後跳轉」。做完就會長得像上面最後一張截圖。</div>
+</section>
+
+<!-- ===================== 8 ===================== -->
+<section id="s8">
+  <div class="step"><span class="no">8</span><h2>大綱模式與 Markdown 轉心智圖</h2></div>
+  <div class="two">
+    <div class="card">
+      <h3>大綱模式:用打字的方式長樹</h3>
+      <p>右下角點「大綱」圖示(或 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>),整張圖會變成階層清單。<kbd>Tab</kbd> 縮排一層、<kbd>Shift</kbd>+<kbd>Tab</kbd> 凸排一層,拖曳可以重排。備註、標籤、連結在大綱模式一樣能加,而且備註會直接攤開來顯示。</p>
+      <p style="margin-top:6px">習慣打字的同學可以先在大綱模式把整份網站大綱敲完,再切回心智圖看長相。</p>
+      <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/09_outline.webp" alt="大綱模式:小樹咖啡官網的階層清單,關於我們底下的品牌故事顯示完整備註文字,標記與標籤也保留" loading="lazy"></div><figcaption><b>大綱模式。</b>同一份資料換一種看法:優先等級、標籤、備註全都在,而且備註整段攤開。要交「內容大綱」給組員看,截這張圖最清楚。</figcaption></figure>
+    </div>
+    <div class="card gold">
+      <h3>Markdown 貼上,自動變心智圖</h3>
+      <p>這是與 NotebookLM 銜接的<b>捷徑</b>:複製一段 Markdown 文字,直接<b>貼到畫布</b>,XMind 會自動解析成主題;也可以 檔案 → 匯入 → Markdown (.md)。規則:</p>
+      <ul>
+        <li>第一行 → 中心主題</li>
+        <li><code>#</code>~<code>######</code> 標題 → 各層主題(最多六層)</li>
+        <li><code>-</code>、<code>*</code>、<code>+</code> 或數字清單 → 子主題,縮排決定層級</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>試試看:把這段貼進 XMind</h3>
+    <p>複製下面這段文字,在 XMind 畫布上按 <kbd>Ctrl</kbd>+<kbd>V</kbd>:</p>
+  </div>
+  <div class="tree" style="margin-top:12px">
+# 小明的作品集網站
+## 首頁
+- 主視覺:一句話介紹自己
+- 精選作品 3 件
+## 關於我
+- 學經歷
+- 技能:HTML、CSS、Canva
+## 作品集
+- 網頁作品
+- 社群貼文設計
+## 聯絡
+- Email 與 IG
+- 聯絡表單
+</div>
+  <div class="note"><b>與下一堂課的關係:</b>在 NotebookLM 那堂課,你可以直接請它「用 Markdown 標題與清單列出網站架構」,產出的文字貼進 XMind 就是一張圖;反過來,XMind 也能 匯出 → Markdown,把架構圖變成文字丟給 AI。兩邊來回,架構會越修越好。</div>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section id="s9">
+  <div class="step"><span class="no">9</span><h2>畫自己的網站(作業①)</h2></div>
+  <div class="card">
+    <h3>第一層:你的網站叫什麼?</h3>
+    <p>中央主題寫網站名稱。想不到就用「◯◯◯的個人品牌」或虛構一間店。<b>不要留著「中心主題」四個字。</b></p>
+  </div>
+  <div class="card">
+    <h3>第二層:要有哪幾頁?(3~5 頁就好)</h3>
+    <p>參考 AI 官網生成器的三種類型來規劃,之後可以無縫接軌:</p>
+    <ul>
+      <li><b>品牌形象官網</b>:主視覺、關於我們、服務項目、團隊、作品展示、聯絡</li>
+      <li><b>商品著陸頁</b>:主視覺、痛點、商品特色、顧客評價、行動呼籲</li>
+      <li><b>一頁式商店</b>:主視覺、商品列表、關於、聯絡</li>
+    </ul>
+    <p style="margin-top:6px">給每個分頁加上<b>優先順序標記</b>(1 = 第一版一定要有),之後時間不夠時就知道先做哪頁。</p>
+  </div>
+  <div class="card">
+    <h3>第三層:每頁要放什麼內容?</h3>
+    <p>每個分頁下面用子主題列出區塊,再用<b>備註</b>寫一句話說明內容重點與字數,例如「品牌故事:為什麼開這間店、150 字」。這一層寫得越具體,下個階段 NotebookLM 生素材就越快。</p>
+  </div>
+  <div class="card">
+    <h3>完整範例:一張「合格」的架構圖長這樣</h3>
+    <p>下面用文字模擬一張畫好的圖,<i>斜體灰字</i>是備註、【】是標記與標籤:</p>
+  </div>
+  <div class="tree" style="margin-top:12px">
+<b>阿樹手作皂</b>(商品著陸頁)
+ ├─ 主視覺 【優先 1】
+ │   ├─ 標語一句話          <i>備註:「天然、無香精、敏感肌也能用」20 字內</i>
+ │   └─ 主圖 + 立即購買按鈕  <i>備註:按鈕跳到「訂購」;需要一張產品照</i>
+ ├─ 痛點 【優先 1】
+ │   └─ 三個常見困擾        <i>備註:市售皂太乾、香精過敏、包裝浪費,各 40 字</i>
+ ├─ 商品特色 【優先 1】【需要圖片】
+ │   ├─ 成分                <i>備註:橄欖油、椰子油、乳油木果,附表格</i>
+ │   ├─ 製程                <i>備註:冷製法 45 天熟成,3 步驟圖</i>
+ │   └─ 三款香味            <i>備註:薰衣草 / 茶樹 / 無香,各 30 字</i>
+ ├─ 顧客評價 【優先 2】
+ │   └─ 三則留言 + 星等     <i>備註:先用虛構範例,之後換真實</i>
+ └─ 訂購 / 聯絡 【優先 1】
+     ├─ 價格與組合
+     └─ 訂購表單            <i>備註:姓名、電話、款式、數量</i>
+
+<i>聯繫線:主視覺「立即購買按鈕」──送出→ 訂購表單</i>
+</div>
+  <div class="two" style="margin-top:12px">
+    <div class="good"><h3>✅ 好架構長這樣</h3><ul>
+      <li>3~5 個分頁,每頁只有一個目的</li>
+      <li>名稱一看就懂:「菜單」而不是「頁面2」</li>
+      <li>每頁下面有列區塊,區塊有備註寫內容重點</li>
+      <li>有標記優先順序,知道先做什麼</li>
+      <li>訪客三次點擊內能到任何內容</li>
+    </ul></div>
+    <div class="bad"><h3>❌ 壞架構長這樣</h3><ul>
+      <li>十幾個分頁,想到什麼加什麼</li>
+      <li>「其他」「雜項」這種垃圾桶分類</li>
+      <li>只有頁面名稱,沒寫要放什麼</li>
+      <li>同樣的東西出現在三個地方</li>
+      <li>中心主題還寫著「中心主題」</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section id="s10">
+  <div class="step"><span class="no">10</span><h2>儲存、匯出與繳交</h2></div>
+  <div class="card">
+    <h3>先講最重要的:XMind 沒有自動儲存</h3>
+    <p>官方指南明白寫著目前<b>不提供自動儲存</b>,所有心智圖都要手動存。養成習慣:每加完一個分頁就 <kbd>Ctrl</kbd>+<kbd>S</kbd>。第一次儲存會先問你要存在<b>當前設備</b>(自己的電腦)還是 <b>Xmind 伺服器</b>(雲端,要登入)——課堂上請選<b>當前設備</b>,再選你的課程資料夾,檔名 <b>學號_網站架構圖.xmind</b>。要留舊版就用 主選單 → 另存新檔(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>)存成 -v2、-v3。</p>
+  </div>
+  <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/12_save_dialog.webp" alt="第一次按 Ctrl+S 出現的儲存檔案對話框,兩個選項:當前設備、Xmind 伺服器" loading="lazy"></div><figcaption><b>第一次 <kbd>Ctrl</kbd>+<kbd>S</kbd> 會看到這個。</b>選左邊「當前設備」,接著是一般的 Windows 另存視窗,把檔名改成 學號_網站架構圖.xmind。</figcaption></figure>
+  <div class="card">
+    <h3>匯出格式一覽</h3>
+    <p>主選單(≡)→ 匯出,這個版本列出:<b>PNG、JPEG、SVG(向量圖)、PDF、Markdown、Word 文書、Excel 試算表、PowerPoint(提案簡報)、OPML、TextBundle、Excel(任務)、日曆(任務)</b>。這門課用得到的:</p>
+  </div>
+  <div class="tablewrap">
+  <table>
+    <tbody><tr><th>格式</th><th>用途</th><th>匯出時注意</th></tr>
+    <tr><td class="g">PNG(必交)</td><td>作業繳交、貼進報告</td><td>「內容」選目前圖面;「縮放」免費版固定 100%(200% / 300% 是 <span class="pro">PRO</span>),所以<b>匯出前先把圖整理緊湊、字不要太小</b>。免費版一定會有「Presented with Xmind」浮水印(關閉浮水印也是 PRO),<b>不影響成績</b>。</td></tr>
+    <tr><td class="g">SVG</td><td>要更清楚的圖、放進網站</td><td>向量、放大不失真,免費版就能匯出——嫌 PNG 100% 不夠清楚時的替代方案(瀏覽器可以直接開)。</td></tr>
+    <tr><td class="g">PDF</td><td>列印、附在期末報告</td><td>可選匯出「心智圖 / 大綱 / 演說模式」;想橫向就走 主選單 → 列印 → 版面設為橫向 → 儲存為 PDF。</td></tr>
+    <tr><td class="g">Markdown</td><td>丟給 NotebookLM / ChatGPT 當素材</td><td>整棵樹變成 #、##、- 的文字,AI 讀得懂。</td></tr>
+    <tr><td class="g">Word / Excel</td><td>做成內容清單表</td><td>Excel 會把每個主題變一列,適合當「素材待辦表」。</td></tr>
+  </tbody></table>
+  </div>
+  <div class="shots2">
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/10_export_menu.webp" alt="主選單展開後的匯出子選單,列出 PNG、JPEG、SVG、PDF、Markdown、Word、Excel、PowerPoint、OPML、TextBundle 等格式" loading="lazy"></div><figcaption><b>主選單 ≡ → 匯出。</b>順便看一下這個選單:儲存 <kbd>Ctrl</kbd>+<kbd>S</kbd>、另存新檔 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>、列印 <kbd>Ctrl</kbd>+<kbd>P</kbd>、設定 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> 都在這裡。</figcaption></figure>
+    <figure class="shot"><div class="imgwrap"><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/11_export_png.webp" alt="匯出 PNG 對話框:內容、選用、縮放(100% 免費,200%、300% 為 PRO)、顯示 Xmind 品牌標識(PRO)、插入目前日期(PRO)、外框樣式" loading="lazy"></div><figcaption><b>匯出 PNG 對話框。</b>左邊是預覽(可以看到浮水印會出現在右下角)。縮放 200% / 300% 和「顯示 Xmind 品牌標識」開關都標著 PRO——免費版就是 100% + 浮水印,照樣交作業。</figcaption></figure>
+  </div>
+  <div class="card">
+    <h3>繳交規則</h3>
+    <ul>
+      <li>主選單 → 匯出 → <b>PNG</b>,檔名:<b>學號_網站架構圖-v1.png</b>。</li>
+      <li>之後如果改了架構,另存 <b>-v2</b>、<b>-v3</b>…舊版不要刪——期末報告要展示你的架構怎麼演進。</li>
+      <li><b>.xmind 原始檔也要留著</b>,下次上課還要繼續編輯;PNG 是不能再編輯的。</li>
+      <li>期末報告可用<b>演說模式</b>(工具列右上「演說」):XMind 會把每個分支變成投影片,全螢幕按 <kbd>?</kbd> 可看操作鍵。免費版投影片張數有限,夠報告用。</li>
+    </ul>
+  </div>
+  <div class="note"><b>檔案不見了?</b>官方指南「找回您的 Xmind 檔案」建議先看:最近開啟的清單、檔案總管搜尋「*.xmind」、以及 XMind 的檔案快取。但最保險的還是——存在固定資料夾 + 另外備份到雲端硬碟。</div>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section id="s11">
+  <div class="step"><span class="no">11</span><h2>常見問題排解</h2></div>
+  <details open=""><summary>按 Tab 沒反應 / 加出來的主題跑到奇怪的地方</summary><div class="body">先確定你有<b>選到</b>一個主題(邊框變藍)。如果正在編輯文字(游標在閃),先按 <kbd>Esc</kbd> 或點空白處結束編輯,再按 <kbd>Tab</kbd>。主題跑到左邊是因為用了「心智圖(放射)」結構,分支會左右平衡;改成「邏輯圖(向右)」就全部往右。</div></details>
+  <details><summary>主題文字太長,整張圖被撐得很寬</summary><div class="body">主題只寫<b>名稱</b>,詳細內容放<b>備註</b>(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>)。真的需要兩行就 <kbd>Shift</kbd>+<kbd>Enter</kbd>,或在格式面板把寬度設小一點。</div></details>
+  <details><summary>換了骨架 / 結構整張圖變得很亂</summary><div class="body"><kbd>Ctrl</kbd>+<kbd>Z</kbd> 復原。骨架會連同主題形狀與線條一起換,如果只是想改排列方向,用格式面板「樣式」頁籤裡的<b>結構</b>就好,不要換骨架。</div></details>
+  <details><summary>圖太大,螢幕看不完</summary><div class="body"><kbd>Ctrl</kbd>+滾輪縮放;右下角百分比可以直接輸入;<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>/</kbd> 先收合全部再一層層展開;<kbd>Ctrl</kbd>+<kbd>R</kbd> 回到中心。畫面超過 5 個分頁 + 25 個區塊,通常是架構該精簡,不是螢幕太小。</div></details>
+  <details><summary>不小心把主題拖成浮動主題了</summary><div class="body">把它拖回原本的父主題上放開就會重新接上;或者 <kbd>Ctrl</kbd>+<kbd>Z</kbd>。</div></details>
+  <details><summary>匯出的 PNG 有浮水印 / 很模糊</summary><div class="body">浮水印是免費版正常現象,作業不扣分。免費版 PNG 只能 100%(200% / 300% 是 PRO),圖太大時字就會小:先把不必要的分支收起來、主題名稱縮短,或改匯出 <b>SVG</b>(向量圖,免費、放大不失真)。</div></details>
+  <details><summary>按 Ctrl+B 想加外框,結果字變粗了</summary><div class="body">這個版本 <kbd>Ctrl</kbd>+<kbd>B</kbd> 是粗體。外框請按 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> 或工具列的「外框」按鈕;弄錯了 <kbd>Ctrl</kbd>+<kbd>Z</kbd>。</div></details>
+  <details><summary>我用手機版,快捷鍵怎麼辦?</summary><div class="body">手機版沒有快捷鍵,改用主題旁邊的「+」按鈕加子主題、長按拖曳搬位置。建議課堂還是用電腦版,手機版拿來在通勤時看圖、改文字就好。檔案可以登入帳號用雲端同步,或用 AirDrop / LINE 傳 .xmind 檔。</div></details>
+  <details><summary>想跟同學一起編同一張圖</summary><div class="body">官方的即時協作與留言功能需要付費方案。免費作法:一人主編,其他人把意見寫成 Markdown 傳給主編貼上;或用 匯出 → Markdown 傳來傳去。</div></details>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section id="s12">
+  <div class="step"><span class="no">✓</span><h2>交作業前檢核表</h2></div>
+  <div class="check">
+    <div class="grp">架構本身</div>
+    <label><input type="checkbox"> 中央主題是我的網站名稱,不是「中心主題」四個字</label>
+    <label><input type="checkbox"> 分頁 3~5 個,每一頁名稱一看就懂</label>
+    <label><input type="checkbox"> 每個分頁下面都有列出區塊(第三層)</label>
+    <label><input type="checkbox"> 架構對得上生成器三種類型的其中一種</label>
+    <div class="grp">內容與標記</div>
+    <label><input type="checkbox"> 至少 5 個區塊有備註,寫了內容重點與大約字數</label>
+    <label><input type="checkbox"> 每個分頁都有優先順序標記(1 / 2 / 3)</label>
+    <label><input type="checkbox"> 有至少一條聯繫線,標示按鈕會跳到哪一頁</label>
+    <label><input type="checkbox"> 用了邏輯圖或組織圖的骨架,不是放射狀心智圖</label>
+    <div class="grp">檔案</div>
+    <label><input type="checkbox"> 已按 Ctrl+S 儲存,.xmind 原始檔在課程資料夾裡</label>
+    <label><input type="checkbox"> 匯出的 PNG 打開來看得清楚(字太小就先收合分支或改匯出 SVG)</label>
+    <label><input type="checkbox"> 檔名是 學號_網站架構圖-v1.png</label>
+  </div>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section id="s13">
+  <div class="step"><span class="no">📖</span><h2>官方使用指南延伸閱讀</h2></div>
+  <div class="card">
+    <p>本頁的操作說明整理自 <a href="https://xmind.com/zh-hant/user-guide" target="_blank" rel="noopener">XMind 官方使用指南(繁體中文)</a>。想看原文、看動態示範圖,或本頁沒講到的功能(AI 生成、甘特圖、協作…),直接點下面:</p>
+  </div>
+  <div class="links">
+    <a href="https://xmind.com/zh-hant/user-guide/intro-new" target="_blank" rel="noopener">什麼是 Xmind?<small>快速入門</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/create-new" target="_blank" rel="noopener">建立您第一張心智圖<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/preferences-shortcuts-new" target="_blank" rel="noopener">快捷鍵<small>快速入門</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/structure-new" target="_blank" rel="noopener">結構<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/skeleton-new" target="_blank" rel="noopener">骨架<small>套用全域格式</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/topic-editing-new" target="_blank" rel="noopener">主題<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/sheet-new" target="_blank" rel="noopener">工作表<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/note-new" target="_blank" rel="noopener">備註<small>豐富主題內容</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/label-new" target="_blank" rel="noopener">標籤<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/marker-new" target="_blank" rel="noopener">標記<small>豐富主題內容</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/boundary-new" target="_blank" rel="noopener">外框<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/summary-new" target="_blank" rel="noopener">概要<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/relationship-new" target="_blank" rel="noopener">聯繫<small>Xmind 基礎</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/link-new" target="_blank" rel="noopener">連結<small>豐富主題內容</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/quick-style-new" target="_blank" rel="noopener">快速樣式<small>美化心智圖</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/fold-unfold-subtopic-new" target="_blank" rel="noopener">收合/展開子主題<small>瀏覽與檢視</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/outliner-new" target="_blank" rel="noopener">大綱<small>探索進階功能</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/markdown-to-mind-map" target="_blank" rel="noopener">Markdown 轉心智圖<small>處理檔案</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/save-file-new" target="_blank" rel="noopener">儲存檔案<small>處理檔案</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/export-new" target="_blank" rel="noopener">匯出<small>處理檔案</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/pitch-mode-new" target="_blank" rel="noopener">演說模式<small>探索進階功能</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/create-with-ai" target="_blank" rel="noopener">使用 AI 建立<small>Xmind AI</small></a>
+    <a href="https://xmind.com/zh-hant/user-guide/retrieve-your-xmind-files" target="_blank" rel="noopener">找回您的 Xmind 檔案<small>常見問題</small></a>
+  </div>
+</section>
+
+</main>
+
+<footer><img src="./XMind 網站架構教學 _ 樹哥學習天地_files/tree_bro.jpg" alt="樹哥">樹哥學習天地 · XMind 網站架構教學 v3 © 2026 · 操作說明整理自 XMind 官方使用指南,截圖取自 Windows 版 XMind</footer>
+
+
+
+</body></html>
